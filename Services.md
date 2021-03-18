@@ -1,4 +1,4 @@
-## Creating a Service
+## Creating a Service in 4 steps
 
 ### The service implementation is made simple by extending the 'com.openwebserver.services.Objects.Service' class
 
@@ -19,8 +19,8 @@ import com.openwebserver.services.Objects.Service;
 
 public class MyService extends Service {
 
-    public MyService(String path) {
-        super(path);
+    public MyService() {
+        super("/myservice");
     }
 }
 ```
@@ -28,6 +28,12 @@ public class MyService extends Service {
 ### Step 2 Create a method 'test'
 
 Pay Attention: This method needs to accept a Request as parameter and return a Response
+
+```java 
+public Response test(Request request)
+```
+
+#### Result Step 2
 
 
 ```java
@@ -39,15 +45,108 @@ import com.openwebserver.services.Objects.Service;
 
 public class MyService extends Service {
 
-    public MyService(String path) {
-        super(path);
+    public MyService() {
+        super("/myservice");
     }
 
-    @Route(path = "/test", method = Method.GET)
+    
     public Response test(Request request){
-        return Response.simple(Code.Ok);
+        
     }
 
 }
 ```
+## Step 3 Adding Route annotation
+
+A Route annotation is the definition of your url that will call your method.
+The annotation is written as the example below.
+
+```java 
+@Route(path = "/test", method = Method.GET)
+```
+
+This annotation says to the webserver on which path on the **service route** (URL) you want the method to be called, and with which **method** (HTTP Method) you want to accept.
+
+**service route** = "/[SERVICE_PATH]/[PATH]"
+
+for this example the following parameters are chosen<br>
+<br>
+_path_: /myservice<br>
+_path_: /test<br>
+_method_: GET<br>
+
+the results in the following **service route**<br>
+<br>
+**service route** = "/myservice/test"
+
+#### Result Step 3 adding Route Annotion
+
+```java
+import com.openwebserver.core.Content.Code;
+import com.openwebserver.core.Objects.Request;
+import com.openwebserver.core.Objects.Response;
+import com.openwebserver.services.Annotations.Route;
+import com.openwebserver.services.Objects.Service;
+
+public class MyService extends Service {
+
+    public MyService() {
+        super("/myservice");
+    }
+
+    @Route(path = "/test", method = Method.GET)
+    public Response test(Request request){
+        
+    }
+
+}
+```
+
+## Step 4 Adding Route annotation
+We are almost finished. The only thing we need to add is the response.
+The response can be simple or as advanced as you want.
+For this example we will return 
+```java
+"helloworld" 
+``` 
+as plain text.
+We can accomplish this by using the Response class. 
+We can use the 
+```java 
+Response.simple(Object o) /* <-- Accepts various data types look at supported Response types for more info */
+``` 
+method as seen below.
+```java
+Response.simple("helloworld");
+``` 
+
+#### Result Step 4 adding Route Annotion
+
+```java
+import com.openwebserver.core.Content.Code;
+import com.openwebserver.core.Objects.Request;
+import com.openwebserver.core.Objects.Response;
+import com.openwebserver.services.Annotations.Route;
+import com.openwebserver.services.Objects.Service;
+
+public class MyService extends Service {
+
+    public MyService() {
+        super("/myservice");
+    }
+
+    @Route(path = "/test", method = Method.GET)
+    public Response test(Request request){
+        return Response.simple("helloworld");
+    }
+
+}
+```
+
+
+
+
+
+
+
 
