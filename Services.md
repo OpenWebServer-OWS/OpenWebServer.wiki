@@ -71,7 +71,7 @@ This annotation says to the webserver on which path on the **service route** (UR
 
 for this example the following parameters are chosen<br>
 <br>
-_path_: /myservice<br>
+_service route_: /myservice<br>
 _path_: /test<br>
 _method_: GET<br>
 
