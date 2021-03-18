@@ -111,11 +111,11 @@ For this example we will return
 ``` 
 as plain text.
 We can accomplish this by using the Response class. 
-We can use 
+We can use the method as seen below.
 ```java 
 Response.simple(Object o) /* <-- Accepts various data types look at supported Response types for more info */
 ``` 
-method as seen below.
+
 ```java
 Response.simple("helloworld");
 ``` 
