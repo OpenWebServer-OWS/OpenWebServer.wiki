@@ -27,7 +27,7 @@ public class MyService extends Service {
 
 ### Step 2 Create a method 'test'
 
-Pay Attention: This method needs to accept a Response as parameter and return a Response
+Pay Attention: This method needs to accept a Request as parameter and return a Response
 
 
 ```java
