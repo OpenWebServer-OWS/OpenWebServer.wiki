@@ -65,19 +65,19 @@ The annotation is written as the example below.
 @Route(path = "/test", method = Method.GET)
 ```
 
-This annotation says to the webserver on which path on the **service route** (URL) you want the method to be called, and with which **method** (HTTP Method) you want to accept.
+This annotation says to the webserver on which path on the **uri** you want the method to be called, and with which **method** (HTTP Method) you want to accept.
 
-**service route** = "/[SERVICE_PATH]/[PATH]"
+**uri** = "/[SERVICE_PATH]/[PATH]"
 
 for this example the following parameters are chosen<br>
 <br>
-_service route_: /myservice<br>
+_service path_: /myservice<br>
 _path_: /test<br>
 _method_: GET<br>
 
-the results in the following **service route**<br>
+this results in the following **uri**<br>
 <br>
-**service route** = "/myservice/test"
+**uri** = "/myservice/test"
 
 #### Result Step 3 adding Route Annotion
 
@@ -111,7 +111,7 @@ For this example we will return
 ``` 
 as plain text.
 We can accomplish this by using the Response class. 
-We can use the 
+We can use 
 ```java 
 Response.simple(Object o) /* <-- Accepts various data types look at supported Response types for more info */
 ``` 
@@ -119,6 +119,7 @@ method as seen below.
 ```java
 Response.simple("helloworld");
 ``` 
+This method will create a response object and will format this response so the server can send this to the browser.
 
 #### Result Step 4 adding Route Annotion
 
