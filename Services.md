@@ -1,5 +1,3 @@
-# Services
-
 ## Creating a Service
 
 ### The service implementation is made simple by extending the 'com.openwebserver.services.Objects.Service' class
