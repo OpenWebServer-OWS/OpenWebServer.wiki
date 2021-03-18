@@ -6,7 +6,7 @@
 1. Path for your service
 
 ## Example
-In this example we will create a service, that answer a response on path "/myservice/test" 
+In this example we will create a service, that answer a request on path "/myservice/test" 
 
 ### Step 1 Create a service class called 'MyService.java'
 
