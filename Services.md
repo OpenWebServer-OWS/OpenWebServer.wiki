@@ -144,6 +144,49 @@ public class MyService extends Service {
 }
 ```
 
+# FINALE 🥇 
+
+If your done you can test the result in the following manner.
+
+
+```java
+import com.openwebserver.core.Domain;
+import com.openwebserver.core.WebServer;
+import com.openwebserver.core.Routing.Router;  //<-- Optional for debugging
+
+public class Main {
+
+    public static void main(String[] args) {
+        new WebServer().addDomain(
+                new Domain()
+                    .addHandler(new MyService())
+        ).start();
+        Router.print(); //<-- Optional for debugging
+    }
+}
+```
+
+for debugging you can add the following line
+```java
+Router.print();
+```
+Also make sure you import this class
+```java
+import com.openwebserver.core.Routing.Router;
+```
+
+if you add the lines mentioned above and run the program you will see the following console output.
+this means the server is running and advertising the route on 'http://localhost:80/myservice/test'
+
+```bash
+=================ROUTES=================
+DOMAIN:	http://localhost:80
+	ROUTE:http://localhost:80/myservice/test
+		[GET]
+========================================
+```
+
+
 
 
 
